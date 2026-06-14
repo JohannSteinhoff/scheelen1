@@ -20,33 +20,26 @@ function doPost(e) {
   try {
     // Accept a JSON body (sent as text/plain to avoid a CORS preflight)
     // and fall back to form-encoded parameters.
-    let email = "", lang = "de", consent = false;
+    let email = "", lang = "de";
     if (e.postData && e.postData.contents) {
       try {
         const data = JSON.parse(e.postData.contents);
-        email   = (data.email || "").trim();
-        lang    = data.lang || "de";
-        consent = data.consent === true || data.consent === "true";
+        email = (data.email || "").trim();
+        lang  = data.lang || "de";
       } catch (_) { /* not JSON, fall through to e.parameter */ }
     }
     if (!email && e.parameter) {
-      email   = (e.parameter.email || "").trim();
-      lang    = e.parameter.lang || "de";
-      consent = e.parameter.consent === "true";
+      email = (e.parameter.email || "").trim();
+      lang  = e.parameter.lang || "de";
     }
 
     if (!isValidEmail(email)) {
       return json({ ok: false, error: "invalid_email" });
     }
 
-    // The PDF is always sent, regardless of consent.
+    logToSheet(email, lang);
     sendBriefingEmail(email, lang);
-
-    // Only store the address and notify the team if the visitor agreed.
-    if (consent) {
-      logToSheet(email, lang);
-      sendInternalNotification(email);
-    }
+    sendInternalNotification(email);
 
     return json({ ok: true });
   } catch (err) {
