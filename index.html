@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Executive Briefing – SCHEELEN® AG</title>
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <style>
+    /* ---------- Brand font: Gordita (matches scheelen-institut.com) ---------- */
+    @font-face { font-family: "Gordita"; src: url("assets/fonts/gordita-regular.woff2") format("woff2"), url("assets/fonts/gordita-regular.woff") format("woff"); font-weight: 400; font-style: normal; font-display: swap; }
+    @font-face { font-family: "Gordita"; src: url("assets/fonts/gordita-light.woff2") format("woff2"), url("assets/fonts/gordita-light.woff") format("woff"); font-weight: 300; font-style: normal; font-display: swap; }
+    @font-face { font-family: "Gordita"; src: url("assets/fonts/gordita-medium.woff2") format("woff2"), url("assets/fonts/gordita-medium.woff") format("woff"); font-weight: 500; font-style: normal; font-display: swap; }
+    @font-face { font-family: "Gordita"; src: url("assets/fonts/gordita-bold.woff2") format("woff2"), url("assets/fonts/gordita-bold.woff") format("woff"); font-weight: 700; font-style: normal; font-display: swap; }
+    @font-face { font-family: "Gordita"; src: url("assets/fonts/gordita-black.woff2") format("woff2"), url("assets/fonts/gordita-black.woff") format("woff"); font-weight: 800; font-style: normal; font-display: swap; }
+
+    :root {
+      --orange: #e9842c;        /* brand accent */
+      --orange-dark: #d4761f;
+      --navy: #1f3252;          /* deep heading navy */
+      --dark: #333b38;          /* primary text / dark sections */
+      --muted: #6f8b97;         /* secondary blue-gray */
+      --line: #e7e7e7;
+      --radius: 0.3125rem;      /* 5px, matches site buttons */
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Gordita", "Poppins", "Segoe UI", Helvetica, Arial, sans-serif;
+      color: var(--dark);
+      line-height: 1.65;
+      background: #fff;
+    }
+
+    /* ---------- Top bar (logo + language) ---------- */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 32px;
+      max-width: 1200px;
+      margin: 0 auto;
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar .logo { height: 40px; }
+
+    /* ---------- Header banner (original image, shown as-is) ---------- */
+    .hero { line-height: 0; }
+    .hero img { width: 100%; height: auto; display: block; }
+
+    /* ---------- Call to action ---------- */
+    .cta-section { text-align: center; padding: 50px 20px; }
+    .btn {
+      display: inline-block;
+      background: var(--orange);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius);
+      padding: 15px 36px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      box-shadow: 0 6px 18px rgba(233, 132, 44, 0.32);
+    }
+    .btn:hover { background: var(--orange-dark); }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; box-shadow: none; }
+    .btn-block { width: 100%; }
+
+    /* ---------- Quote / person section ---------- */
+    .quote-section {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      max-width: 960px;
+      margin: 20px auto 70px;
+      padding: 0 24px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .quote-section img {
+      width: 200px;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 10px;
+      flex-shrink: 0;
+    }
+    .quote-text { max-width: 540px; }
+    .quote-text blockquote {
+      font-size: 1.15rem;
+      font-style: italic;
+      color: var(--navy);
+      margin-bottom: 16px;
+    }
+    .quote-text .name { font-weight: 700; color: var(--navy); }
+    .quote-text a { color: var(--orange); text-decoration: none; }
+    .quote-text a:hover { text-decoration: underline; }
+
+    /* ---------- Footer ---------- */
+    footer {
+      background: var(--dark);
+      color: #fff;
+      padding: 54px 24px 32px;
+      text-align: center;
+    }
+    footer .footer-logo {
+      background: #fff;
+      padding: 8px 14px;
+      border-radius: 4px;
+      display: inline-block;
+      margin-bottom: 18px;
+    }
+    footer .footer-logo img { height: 28px; display: block; }
+    footer address { font-style: normal; line-height: 1.7; margin-bottom: 18px; }
+    footer .social { margin-bottom: 22px; }
+    footer .social a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      margin: 0 6px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      transition: background 0.2s;
+    }
+    footer .social a:hover { background: var(--orange); }
+    footer .social svg { width: 18px; height: 18px; fill: currentColor; }
+    footer .copyright { font-size: 0.85rem; opacity: 0.85; }
+    footer .copyright a { color: var(--orange); text-decoration: none; }
+    footer .copyright a:hover { text-decoration: underline; }
+
+    /* ---------- Modal ---------- */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 12px;
+      max-width: 520px;
+      width: 100%;
+      padding: 40px;
+      position: relative;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      animation: pop 0.18s ease-out;
+    }
+    @keyframes pop { from { transform: scale(0.95); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    .modal .close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid #ddd;
+      background: #fff;
+      font-size: 18px;
+      cursor: pointer;
+      color: #555;
+      line-height: 1;
+    }
+    .modal .eyebrow {
+      color: var(--orange);
+      font-weight: 700;
+      letter-spacing: 1px;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .modal h2 { font-size: 1.6rem; color: var(--navy); margin-bottom: 24px; line-height: 1.3; font-weight: 700; }
+    .modal label.field-label { display: block; font-weight: 600; margin-bottom: 8px; }
+    .modal input[type="email"] {
+      width: 100%;
+      padding: 14px 16px;
+      border: 2px solid #ddd;
+      border-radius: var(--radius);
+      font-size: 1rem;
+      margin-bottom: 18px;
+    }
+    .modal input[type="email"]:focus { outline: none; border-color: var(--orange); }
+    .consent {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 24px;
+      font-size: 0.92rem;
+      color: #555;
+    }
+    .consent input { margin-top: 4px; width: 18px; height: 18px; flex-shrink: 0; cursor: pointer; }
+    .error-msg { color: #c0392b; font-size: 0.9rem; margin: -10px 0 14px; display: none; }
+    .success-icon { font-size: 3rem; text-align: center; margin-bottom: 10px; }
+    .success-text { text-align: center; font-size: 1.2rem; color: var(--navy); font-weight: 500; }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 1.8rem; }
+      .modal { padding: 28px 22px; }
+      .modal h2 { font-size: 1.4rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== Top bar: logo centered ===== -->
+  <div class="topbar">
+    <img src="assets/logo.png" alt="SCHEELEN® AG" class="logo">
+  </div>
+
+  <!-- ===== Hero / header banner (original image) ===== -->
+  <section class="hero">
+    <img src="assets/header.png" alt="Executive Briefing herunterladen – Vielen Dank für Ihr Interesse an unserem Executive Briefing.">
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <section class="cta-section">
+    <button class="btn" id="openModalBtn">Jetzt Executive Briefing erhalten</button>
+  </section>
+
+  <!-- ===== Quote section ===== -->
+  <section class="quote-section">
+    <img src="assets/portrait.png" alt="Rolf Benzmann">
+    <div class="quote-text">
+      <blockquote>„Wenn Sie möchten, bieten wir Ihnen gerne eine kurze Einordnung an, wo Ihr Unternehmen gerade steht. Schreiben Sie mich gerne an mit Ihren Fragen."</blockquote>
+      <div class="name">Rolf Benzmann, Vice President</div>
+      <a href="mailto:rolf.benzmann@scheelen-institut.de">rolf.benzmann@scheelen-institut.de</a>
+    </div>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer>
+    <div class="footer-logo"><img src="assets/logo.png" alt="SCHEELEN® AG"></div>
+    <address>
+      <strong>SCHEELEN® AG</strong><br>
+      Badstraße 3<br>
+      D-79761 Waldshut-Tiengen<br>
+      Tel. +49 (0) 7741 96 94 -0
+    </address>
+    <div class="social">
+      <a href="https://www.facebook.com/scheelenag/" target="_blank" rel="noopener" aria-label="Facebook">
+        <svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7A10 10 0 0 0 22 12z"/></svg>
+      </a>
+      <a href="https://at.linkedin.com/company/scheelen-ag" target="_blank" rel="noopener" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14zM8.3 18.3v-7H6v7h2.3zM7.1 10.3a1.3 1.3 0 1 0 0-2.6 1.3 1.3 0 0 0 0 2.6zM18 18.3v-3.8c0-2-1.1-3-2.6-3-1.2 0-1.7.7-2 1.1v-1h-2.3v7h2.3v-3.9c0-1 .7-1.3 1.2-1.3.6 0 1.1.4 1.1 1.3v3.9H18z"/></svg>
+      </a>
+      <a href="https://www.xing.com/companies/scheelen%C2%AEag-institutf%C3%BCrmanagementberatungunddiagnostik" target="_blank" rel="noopener" aria-label="XING">
+        <svg viewBox="0 0 24 24"><path d="M18.2 2c-.4 0-.6.3-.8.6l-7.6 13.4 4.8 8.8c.2.3.4.6.8.6h3.4c.2 0 .4-.1.5-.2.1-.2 0-.4-.1-.5l-4.8-8.7v0L21.4 2.7c.1-.2.1-.4 0-.5-.1-.1-.3-.2-.5-.2h-2.7zM5.6 6.3c-.2 0-.4.1-.5.2-.1.2 0 .4 0 .5l2.3 4-3.6 6.3c-.1.2-.1.4 0 .5.1.1.3.2.5.2h3.4c.4 0 .6-.3.8-.6l3.6-6.4-2.3-4c-.2-.3-.4-.6-.8-.6H5.6z"/></svg>
+      </a>
+      <a href="https://www.youtube.com/user/SCHEELENAG" target="_blank" rel="noopener" aria-label="YouTube">
+        <svg viewBox="0 0 24 24"><path d="M23 7.5a2.8 2.8 0 0 0-2-2C19.3 5 12 5 12 5s-7.3 0-9 .5a2.8 2.8 0 0 0-2 2A29 29 0 0 0 .5 12 29 29 0 0 0 1 16.5a2.8 2.8 0 0 0 2 2c1.7.5 9 .5 9 .5s7.3 0 9-.5a2.8 2.8 0 0 0 2-2 29 29 0 0 0 .5-4.5 29 29 0 0 0-.5-4.5zM9.8 15.3V8.7l5.7 3.3-5.7 3.3z"/></svg>
+      </a>
+    </div>
+    <div class="copyright">
+      Copyright © 2026 SCHEELEN® AG &nbsp;|&nbsp;
+      <a href="https://www.scheelen-institut.com/datenschutz" target="_blank" rel="noopener">Datenschutzerklärung</a> &nbsp;|&nbsp;
+      <a href="https://www.scheelen-institut.com/impressum" target="_blank" rel="noopener">Impressum</a>
+    </div>
+  </footer>
+
+  <!-- ===== Modal 1: email form ===== -->
+  <div class="modal-overlay" id="formModal">
+    <div class="modal">
+      <button class="close" data-close aria-label="Schließen">&times;</button>
+      <div class="eyebrow">Download</div>
+      <h2>Bitte Mailadresse angeben und unser Executive Briefing erhalten.</h2>
+      <form id="leadForm" novalidate>
+        <label class="field-label" for="emailInput">Mailadresse</label>
+        <input type="email" id="emailInput" placeholder="name@unternehmen.de" required>
+        <div class="error-msg" id="errorMsg">Bitte geben Sie eine gültige Mailadresse an und stimmen Sie der Speicherung zu.</div>
+        <label class="consent">
+          <input type="checkbox" id="consentCheck" required>
+          <span>Ich stimme zu, dass meine Mailadresse zur Zusendung des Executive Briefings und zur Kontaktaufnahme gespeichert wird.</span>
+        </label>
+        <button type="submit" class="btn btn-block" id="submitBtn">Jetzt Executive Briefing per Mail erhalten</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== Modal 2: thank you ===== -->
+  <div class="modal-overlay" id="thankyouModal">
+    <div class="modal">
+      <button class="close" data-close aria-label="Schließen">&times;</button>
+      <div class="success-icon">✅</div>
+      <p class="success-text">Vielen Dank für Ihr Interesse, Sie erhalten unser Executive Briefing per Mail!</p>
+    </div>
+  </div>
+
+  <script>
+    /* ============================================================
+       1) MODAL OPEN / CLOSE
+       ============================================================ */
+    const formModal = document.getElementById("formModal");
+    const thankyouModal = document.getElementById("thankyouModal");
+
+    function openModal(m) { m.classList.add("open"); }
+    function closeModal(m) { m.classList.remove("open"); }
+
+    document.getElementById("openModalBtn").addEventListener("click", () => openModal(formModal));
+    document.querySelectorAll("[data-close]").forEach(btn =>
+      btn.addEventListener("click", e => closeModal(e.target.closest(".modal-overlay")))
+    );
+    document.querySelectorAll(".modal-overlay").forEach(ov =>
+      ov.addEventListener("click", e => { if (e.target === ov) closeModal(ov); })
+    );
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") { closeModal(formModal); closeModal(thankyouModal); }
+    });
+
+    /* ============================================================
+       2) FORM SUBMIT
+       ============================================================ */
+    const leadForm = document.getElementById("leadForm");
+    const emailInput = document.getElementById("emailInput");
+    const consentCheck = document.getElementById("consentCheck");
+    const errorMsg = document.getElementById("errorMsg");
+    const submitBtn = document.getElementById("submitBtn");
+
+    function isValidEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+
+    leadForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = emailInput.value.trim();
+
+      if (!isValidEmail(email) || !consentCheck.checked) {
+        errorMsg.style.display = "block";
+        return;
+      }
+      errorMsg.style.display = "none";
+      submitBtn.disabled = true;
+
+      try {
+        await submitLead(email);            // <-- backend integration point
+        leadForm.reset();
+        closeModal(formModal);
+        openModal(thankyouModal);
+      } catch (err) {
+        errorMsg.textContent = "Es ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut.";
+        errorMsg.style.display = "block";
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+
+    /* ------------------------------------------------------------
+       submitLead(): sends the lead to the Google Apps Script backend,
+       which emails the PDF, notifies Julia, and logs to the Sheet.
+
+       >>> Paste your deployed Web-App URL here (see backend/SETUP.md) <<<
+       ------------------------------------------------------------ */
+    const BACKEND_URL = "https://script.google.com/macros/s/AKfycbw3neWKGgVcrmrh4q037yeiNf55H6inhcGjfmK05MP6rgk3P-AtlKf70mIVJJI5OXgV/exec";
+
+    async function submitLead(email) {
+      // If the backend isn't configured yet, fall back to local storage
+      // so the flow is still testable.
+      if (BACKEND_URL.startsWith("PASTE_")) {
+        const leads = JSON.parse(localStorage.getItem("leads") || "[]");
+        leads.push({ email, date: new Date().toISOString() });
+        localStorage.setItem("leads", JSON.stringify(leads));
+        console.warn("Backend not configured – lead stored locally only:", email);
+        return new Promise(r => setTimeout(r, 400));
+      }
+
+      // text/plain avoids a CORS preflight against Apps Script.
+      const res = await fetch(BACKEND_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ email, lang: "de" })
+      });
+      const data = await res.json();
+      if (!data.ok) throw new Error(data.error || "submit_failed");
+    }
+  </script>
+</body>
+</html>
