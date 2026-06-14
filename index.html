@@ -278,9 +278,9 @@
       <form id="leadForm" novalidate>
         <label class="field-label" for="emailInput">Mailadresse</label>
         <input type="email" id="emailInput" placeholder="name@unternehmen.de" required>
-        <div class="error-msg" id="errorMsg">Bitte geben Sie eine gültige Mailadresse an und stimmen Sie der Speicherung zu.</div>
+        <div class="error-msg" id="errorMsg">Bitte geben Sie eine gültige Mailadresse an.</div>
         <label class="consent">
-          <input type="checkbox" id="consentCheck" required>
+          <input type="checkbox" id="consentCheck">
           <span>Ich stimme zu, dass meine Mailadresse zur Zusendung des Executive Briefings und zur Kontaktaufnahme gespeichert wird.</span>
         </label>
         <button type="submit" class="btn btn-block" id="submitBtn">Jetzt Executive Briefing per Mail erhalten</button>
@@ -333,7 +333,11 @@
       e.preventDefault();
       const email = emailInput.value.trim();
 
-      if (!isValidEmail(email) || !consentCheck.checked) {
+      // Only a valid email is required. The consent checkbox is optional:
+      // the PDF is sent either way; consent only controls whether the address
+      // is stored in the sheet and Julia is notified.
+      if (!isValidEmail(email)) {
+        errorMsg.textContent = "Bitte geben Sie eine gültige Mailadresse an.";
         errorMsg.style.display = "block";
         return;
       }
@@ -341,7 +345,7 @@
       submitBtn.disabled = true;
 
       try {
-        await submitLead(email);            // <-- backend integration point
+        await submitLead(email, consentCheck.checked);   // <-- backend integration point
         leadForm.reset();
         closeModal(formModal);
         openModal(thankyouModal);
@@ -361,12 +365,12 @@
        ------------------------------------------------------------ */
     const BACKEND_URL = "https://script.google.com/macros/s/AKfycbw3neWKGgVcrmrh4q037yeiNf55H6inhcGjfmK05MP6rgk3P-AtlKf70mIVJJI5OXgV/exec";
 
-    async function submitLead(email) {
+    async function submitLead(email, consent) {
       // If the backend isn't configured yet, fall back to local storage
       // so the flow is still testable.
       if (BACKEND_URL.startsWith("PASTE_")) {
         const leads = JSON.parse(localStorage.getItem("leads") || "[]");
-        leads.push({ email, date: new Date().toISOString() });
+        leads.push({ email, consent, date: new Date().toISOString() });
         localStorage.setItem("leads", JSON.stringify(leads));
         console.warn("Backend not configured – lead stored locally only:", email);
         return new Promise(r => setTimeout(r, 400));
@@ -376,7 +380,7 @@
       const res = await fetch(BACKEND_URL, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ email, lang: "de" })
+        body: JSON.stringify({ email, lang: "de", consent: !!consent })
       });
       const data = await res.json();
       if (!data.ok) throw new Error(data.error || "submit_failed");
